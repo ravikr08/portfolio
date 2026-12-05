@@ -70,3 +70,22 @@ footer{border-top:1px solid var(--rule);padding:28px max(5vw,24px);display:flex;
  .journey-traveller{display:none}
  .milestone .visual,.milestone .story{transform:none!important}
 }
+
+/* Native scroll animation — no external animation library required */
+.journey-traveller{opacity:0;transition:opacity .2s ease}
+.journey-motion-ready .milestone .story,
+.journey-motion-ready .milestone .visual{
+  opacity:0;
+  transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.25,1);
+}
+.journey-motion-ready .milestone.left .story{transform:translate3d(-34px,22px,0)}
+.journey-motion-ready .milestone.left .visual{transform:translate3d(34px,26px,0) scale(.97)}
+.journey-motion-ready .milestone.right .story{transform:translate3d(34px,22px,0)}
+.journey-motion-ready .milestone.right .visual{transform:translate3d(-34px,26px,0) scale(.97)}
+.journey-motion-ready .milestone.is-visible .story,
+.journey-motion-ready .milestone.is-visible .visual{opacity:1;transform:translate3d(0,0,0) scale(1)}
+@media(prefers-reduced-motion:reduce){
+  .journey-motion-ready .milestone .story,
+  .journey-motion-ready .milestone .visual{opacity:1;transform:none;transition:none}
+  .journey-traveller{display:none}
+}
