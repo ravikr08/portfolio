@@ -42,10 +42,11 @@ const PROJECTS = [
     summary:
       "An AI-powered storytelling and narration app that turns story ideas into long-form audio and shareable videos, with configurable voices and narration styles.",
     points: [
-      "Generate original stories with Gemini on Vertex AI, then stream the generated text to the interface.",
-      "Convert long-form stories into narration using multiple text-to-speech voice and model options, with chunked background processing, progress tracking and retries.",
-      "Save stories and generated audio in a personal library; export narration as MP3/WAV or combine audio with an image into an MP4 video.",
-      "Built authenticated API routes and usage tracking for story generation and narration.",
+      "Long-form support: handles 10,000+ words through automatic text chunking.",
+      "SSML enhancement: automatically inserts pauses and adjusts pacing based on tone presets, with an option for manual SSML editing.",
+      "Tone presets: Normal, Horror (slow and deep), and Storytelling (balanced).",
+      "Real-time progress tracking for completed audio chunks, with non-blocking asynchronous generation and automatic retry of failed chunks.",
+      "Debug mode allows individual audio chunks to be downloaded; the interface uses a minimal dark theme designed for long sessions.",
     ],
     stack: ["Python", "FastAPI", "Gemini / Vertex AI", "Google Cloud Text-to-Speech", "FFmpeg", "HTML", "CSS", "JavaScript", "Docker"],
     repo: `${GITHUB}/voxtales`,
