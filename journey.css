@@ -51,3 +51,22 @@ footer{border-top:1px solid var(--rule);padding:28px max(5vw,24px);display:flex;
  .project-card .tags{padding-right:0;margin-bottom:24px}
  .project-status{bottom:17px;right:20px}
 }
+
+
+/* Scroll-driven engineering journey */
+.journey-path{pointer-events:none}
+.path-base{opacity:.55}
+.path-accent{stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;opacity:.9;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--blue) 45%,transparent))}
+.journey-traveller{fill:var(--surface);stroke:var(--teal);stroke-width:7;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--teal) 65%,transparent))}
+.milestone .visual{transform-origin:center center;will-change:transform}
+.milestone .story{will-change:transform}
+.visual .orbit i,.visual .nodes i,.visual .order i,.visual .signal i{transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s ease}
+.milestone .visual:hover .orbit i:nth-child(1){transform:translate(3px,-4px)}
+.milestone .visual:hover .orbit i:nth-child(2){transform:translate(-3px,3px)}
+.milestone .visual:hover .nodes i{transform:translateY(-4px)}
+.milestone .visual:hover .order i{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){
+ .path-accent{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+ .journey-traveller{display:none}
+ .milestone .visual,.milestone .story{transform:none!important}
+}
