@@ -232,7 +232,7 @@ function renderProjects() {
   for (const p of visibleProjects) {
     const titleRow = el("div", { class: "project-title-row" }, [
       el("h3", { class: "project-title", text: p.name }),
-      p.status ? el("span", { class: "project-status", text: p.status }) : null,
+      p.status ? el("span", { class: `project-status${p.status.toLowerCase() === "in progress" ? " is-in-progress" : ""}`, text: p.status }) : null,
     ]);
 
     const points = p.points?.length
