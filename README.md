@@ -1,44 +1,87 @@
-###  https://ravikr08.github.io/portfolio/
-# ravikumar.dev
+# Ravi Kumar — Developer Portfolio
 
-## Live project
+Personal portfolio website presenting my engineering experience, selected projects, technical skills, education, and contact details.
 
-- **VoxTales:** [Open the live application](https://voxtales-210694376316.asia-south2.run.app/)
-- **Source code:** [ravikr08/voxtales](https://github.com/ravikr08/voxtales)
+## Live Website
 
+[Visit the portfolio](https://ravikr08.github.io/portfolio/)
 
-Personal portfolio for Ravi Kumar. Plain HTML, CSS and JavaScript: no build step, no dependencies.
+## Overview
 
+The site is intentionally lightweight: it is built with plain HTML, CSS, and JavaScript, with no frontend framework, package installation, or build step.
+
+It includes:
+
+- **About:** A short introduction and current professional focus.
+- **Experience:** Work history and selected engineering contributions.
+- **Projects:** Project summaries, technology stacks, and links to source code or live demos.
+- **Journey timeline:** A visual timeline combining projects, roles, and education.
+- **Skills and education:** A concise overview of technical skills and academic background.
+- **Theme control:** Light and dark themes with the selected preference saved in the browser.
+- **Responsive navigation:** Layout and navigation behavior adapted for smaller screens.
+
+## Tech Stack
+
+- HTML
+- CSS
+- Vanilla JavaScript
+- SVG for the interactive journey timeline
+- GitHub Pages
+
+## Project Structure
+
+```text
+portfolio/
+├── index.html   # Page structure and static content
+├── style.css    # Layout, responsive styles, and theme tokens
+├── script.js    # Project/work/education data and UI behavior
+└── README.md
 ```
-index.html   page structure and static content (work, skills, education, contact)
-style.css    all styles; colours are tokens at the top (light and dark)
-script.js    project data, the journey chart, nav, theme toggle, copy email
-```
 
-## Run locally
+## Run Locally
 
-Open `index.html` in a browser, or serve the folder:
+No dependencies or build tools are required.
+
+Clone the repository:
 
 ```bash
-npx serve .        # or: python3 -m http.server
+git clone https://github.com/ravikr08/portfolio.git
+cd portfolio
 ```
 
-## Edit projects
+Open `index.html` directly in a browser, or start a local static server:
 
-Projects live in the `PROJECTS` array at the top of `script.js`. They render both in the
-Projects section and as points on the journey chart.
+```bash
+python -m http.server 8000
+```
 
-- Add a project: copy an existing object and change the fields.
-- Hide a project without deleting it: set `show: false`.
-- Keep a project in the list but off the journey chart: set `chart: null`.
-- If two chart labels overlap, change `chart.level` (1 = low row, 2 = high row) or `chart.side` (`"left"` / `"right"`).
+Then open [http://localhost:8000](http://localhost:8000).
 
-Jobs (`JOBS`) and degrees (`EDUCATION`) for the chart are defined just below.
+## Updating Portfolio Content
 
-## Deploy
+Frequently updated content is kept in the data arrays near the top of `script.js`.
 
-Any static host works. For example:
+### Projects
 
-- **GitHub Pages:** push to a repo, then Settings → Pages → deploy from the `main` branch root.
-- **Cloudflare Pages / Netlify / Vercel:** import the repo, no build command, output directory `/`.
-- Point `ravikumar.dev` at the host using its custom-domain instructions.
+Edit the `PROJECTS` array to:
+
+- Add or update a project.
+- Set `show: false` to hide a project without deleting its data.
+- Set `end: null` for an ongoing project.
+- Set `chart: null` to keep a project in the project list but omit it from the journey timeline.
+- Adjust `chart.level` and `chart.side` when timeline labels need repositioning.
+
+### Work and Education
+
+- Update the `JOBS` array for work history.
+- Update the `EDUCATION` array for education entries.
+
+The Projects section and journey chart are rendered from these data structures.
+
+## Deployment
+
+The site is configured as a static website and can be hosted on GitHub Pages or another static hosting provider. There is no build command; publish the repository's static files.
+
+## Repository
+
+[View the source code](https://github.com/ravikr08/portfolio)
