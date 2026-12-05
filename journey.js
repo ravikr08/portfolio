@@ -1,120 +1,62 @@
 (() => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const journey = document.querySelector(".journey");
+  const svg = document.querySelector("#journey-path");
   const path = document.querySelector("#journey-path-accent");
-  const milestones = gsap.utils.toArray(".milestone");
-  if (!journey || !path || !milestones.length || reduceMotion || !window.gsap || !window.ScrollTrigger) return;
+  const milestones = [...document.querySelectorAll(".milestone")];
+  if (!journey || !svg || !path || !milestones.length) return;
 
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Draw the existing S-curve in direct response to scroll position.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const length = path.getTotalLength();
-  path.style.strokeDasharray = length;
-  path.style.strokeDashoffset = length;
+  path.style.strokeDasharray = String(length);
+  path.style.strokeDashoffset = reduceMotion ? "0" : String(length);
 
   const marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
   marker.setAttribute("r", "13");
   marker.setAttribute("class", "journey-traveller");
-  marker.setAttribute("cx", "500");
-  marker.setAttribute("cy", "0");
-  document.querySelector("#journey-path").appendChild(marker);
+  svg.appendChild(marker);
 
-  const progress = { value: 0 };
-  gsap.to(progress, {
-    value: 1,
-    ease: "none",
-    scrollTrigger: {
-      trigger: journey,
-      start: "top 72%",
-      end: "bottom 42%",
-      scrub: 0.8,
-      invalidateOnRefresh: true
-    },
-    onUpdate: () => {
-      const drawn = length * progress.value;
-      path.style.strokeDashoffset = length - drawn;
-      const point = path.getPointAtLength(drawn);
-      marker.setAttribute("cx", point.x);
-      marker.setAttribute("cy", point.y);
-    }
-  });
-
-  // Milestones enter in alternating directions, keeping the story readable.
-  milestones.forEach((item, index) => {
-    const fromX = item.classList.contains("left") ? -42 : 42;
-    const story = item.querySelector(".story");
-    const visual = item.querySelector(".visual");
-    const tags = item.querySelectorAll(".tags span");
-
-    gsap.fromTo(item, {
-      autoAlpha: 0.35
-    }, {
-      autoAlpha: 1,
-      duration: 0.5,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: item,
-        start: "top 82%",
-        end: "top 48%",
-        scrub: 0.55
-      }
-    });
-
-    gsap.fromTo(story, {
-      x: fromX,
-      y: 24
-    }, {
-      x: 0,
-      y: 0,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: item,
-        start: "top 82%",
-        end: "top 48%",
-        scrub: 0.65
-      }
-    });
-
-    gsap.fromTo(visual, {
-      x: -fromX,
-      y: 34,
-      scale: 0.94
-    }, {
-      x: 0,
-      y: 0,
-      scale: 1,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: item,
-        start: "top 84%",
-        end: "top 48%",
-        scrub: 0.7
-      }
-    });
-
-    // Small staggered tag reveal gives each chapter a clear arrival.
-    if (tags.length) {
-      gsap.fromTo(tags, {
-        y: 10,
-        autoAlpha: 0.35
-      }, {
-        y: 0,
-        autoAlpha: 1,
-        stagger: 0.035,
-        ease: "power1.out",
-        scrollTrigger: {
-          trigger: item,
-          start: "top 70%",
-          end: "top 43%",
-          scrub: 0.5
-        }
-      });
-    }
-  });
-
-  // Refresh after web fonts settle so scroll positions remain accurate.
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  if (reduceMotion) {
+    marker.style.display = "none";
+    milestones.forEach(item => item.classList.add("is-visible"));
+    return;
   }
-  window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+
+  document.documentElement.classList.add("journey-motion-ready");
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+  milestones.forEach(item => revealObserver.observe(item));
+
+  let scheduled = false;
+  function updateJourney() {
+    scheduled = false;
+    const rect = journey.getBoundingClientRect();
+    const scrollable = Math.max(1, rect.height - window.innerHeight * 0.35);
+    const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - rect.top) / scrollable));
+    const distance = length * progress;
+
+    path.style.strokeDashoffset = String(length - distance);
+    const point = path.getPointAtLength(distance);
+    marker.setAttribute("cx", point.x);
+    marker.setAttribute("cy", point.y);
+    marker.style.opacity = progress > 0 && progress < 1 ? "1" : "0";
+  }
+
+  function requestUpdate() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(updateJourney);
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  window.addEventListener("load", requestUpdate, { once: true });
+  updateJourney();
 })();
