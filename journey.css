@@ -15,3 +15,39 @@
 footer{border-top:1px solid var(--rule);padding:28px max(5vw,24px);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px}footer a{text-decoration:none}
 @media(max-width:760px){.intro{padding:78px 22px 70px}.intro-meta{margin-top:38px;flex-wrap:wrap}.journey{padding:0 22px 70px}.milestone{min-height:0;grid-template-columns:1fr;gap:18px;padding:36px 0 58px}.milestone.left .story,.milestone.right .story,.milestone.left .visual,.milestone.right .visual{grid-column:1;grid-row:auto}.milestone .visual{min-height:220px;max-width:440px;width:100%;margin-inline:auto}.milestone.right .visual{grid-row:1}.milestone.right .story{grid-row:2}.story{padding:10px 0}.journey-path{opacity:.22;left:0;width:100%}.story h2{font-size:42px}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Separate education and independent project chapters */
+.education-section,.projects-section{max-width:var(--width);margin:0 auto;padding:80px 32px 110px;border-top:1px solid var(--rule)}
+.section-heading{max-width:700px;margin-bottom:42px}
+.section-heading h2{font:800 clamp(42px,6vw,68px)/.98 var(--display);letter-spacing:-.055em;margin:18px 0}
+.section-heading h2 span{color:var(--blue)}
+.section-heading>p:last-child{max-width:600px;color:var(--muted);font-size:16px}
+.education-list{display:grid;gap:14px}
+.education-card{display:grid;grid-template-columns:150px 1fr 100px;align-items:center;gap:24px;padding:26px 28px;background:var(--surface);border:1px solid var(--rule);border-radius:14px}
+.education-year{font:600 13px var(--body);color:var(--blue);font-variant-numeric:tabular-nums}
+.education-card .kind{margin:0 0 7px}
+.education-card h3,.project-card h3{font:700 25px/1.1 var(--display);letter-spacing:-.03em;margin:0 0 7px}
+.education-card p:last-child{margin:0;color:var(--muted);font-size:14px}
+.education-result{font:800 34px var(--display);text-align:right;color:var(--teal)}
+.education-result span{font:600 12px var(--body);color:var(--muted)}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project-card{position:relative;min-height:245px;padding:28px;background:var(--surface);border:1px solid var(--rule);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start}
+.project-card.featured-project{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));background:color-mix(in srgb,var(--blue) 5%,var(--surface))}
+.project-number{font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--blue);margin-bottom:22px}
+.project-card h3{font-size:29px}
+.project-card>p{max-width:58ch;color:var(--soft);font-size:14px;margin:4px 0 16px}
+.project-card .tags{margin-top:auto;padding-right:90px}
+.project-status{position:absolute;right:22px;bottom:25px;font-size:10px;color:var(--teal);font-weight:600}
+.projects-note{font-size:12px;color:var(--muted);margin-top:22px}
+@media(max-width:760px){
+ .education-section,.projects-section{padding:62px 22px 75px}
+ .education-card{grid-template-columns:1fr auto;gap:8px 14px;padding:22px}
+ .education-year{grid-column:1/-1}
+ .education-card>div:nth-child(2){grid-column:1}
+ .education-result{grid-column:2;grid-row:2}
+ .project-grid{grid-template-columns:1fr}
+ .project-card{min-height:220px;padding:24px}
+ .project-card .tags{padding-right:0;margin-bottom:24px}
+ .project-status{bottom:17px;right:20px}
+}
