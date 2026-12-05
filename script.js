@@ -146,10 +146,10 @@ const PROJECTS = [
 
 /** Jobs drawn as bars under the chart axis. end: null means "present". label = short name used on the chart. */
 const JOBS = [
-  { name: "Bitpastel Solution Private Limited", short: "Intern", target: "job-bitpastel", label: "Bitpastel", inside: true, datesLow: true, intern: true, role: "Software Engineer Intern", start: "2021-11", end: "2022-04" },
+  { name: "Bitpastel Solution Private Limited", short: "SDE Intern", target: "job-bitpastel", label: "Bitpastel", inside: true, datesLow: true, intern: true, role: "Software Engineer Intern", start: "2021-11", end: "2022-04" },
   { name: "AVRL Inc.", short: "SDE I", target: "job-avrl", label: "AVRL Inc.", role: "Software Development Engineer", start: "2022-05", end: "2023-04" },
   { name: "Vitara LLC", short: "Software Engineer", target: "job-vitara", label: "Vitara LLC", role: "Software Engineer", start: "2023-05", end: null },
-  { name: "Cuemath (CueLearn Pvt. Ltd.)", short: "SDE Intern", label: "Cuemath", inside: true, minWidth: 72, intern: true, target: "job-cuemath", role: "Programming Instructor (Intern)", start: "2021-04", end: "2021-06" },
+  { name: "Cuemath (CueLearn Pvt. Ltd.)", short: "Intern", label: "Cuemath", inside: true, minWidth: 72, intern: true, target: "job-cuemath", role: "Programming Instructor (Intern)", start: "2021-04", end: "2021-06" },
 ];
 
 /** Degrees drawn as points on the chart. Only the year is known, so they sit mid-year.
@@ -446,8 +446,8 @@ function renderJourneyVertical() {
   const TOP = 26;
   const BOTTOM = 26;
   const PPY = 120;           // pixels per year
-  const BAR_X = 106;         // job bars, 50px thick
-  const BAR_W = 50;
+  const BAR_X = 110;         // job bars, 35px thick
+  const BAR_W = 35;
   const AXIS_X = 182;        // the central axis
   const PILL_W = 48;
   const DOT_NEAR = 222;      // how far a point sits from the axis: a near and a far column
