@@ -36,7 +36,7 @@ const PROJECTS = [
     id: "voxtales",
     show: true,
     name: "VoxTales",
-    start: "2026-10",
+    start: "2026-06",
     end: null,
     status: "In progress",
     summary:
