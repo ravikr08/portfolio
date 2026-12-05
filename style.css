@@ -512,6 +512,7 @@ svg { display: block; }
 
 @media (max-width: 600px) {
   .journey-chart { min-width: 0; }
+  .jc-job-bar { fill: var(--job); width: 35px !important; }
   .jc-job-in-dates { fill: var(--paper); font: 400 11px var(--font-body); opacity: 0.9; }
   :root { --gutter: 16px; }
   .intro { padding-top: calc(var(--header-h) + 48px); }
