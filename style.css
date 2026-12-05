@@ -384,6 +384,11 @@ svg { display: block; }
   padding: 1px 9px; border-radius: 999px;
   border: 1px solid var(--rule); color: var(--muted);
 }
+.project-status.is-in-progress {
+  background: color-mix(in srgb, var(--project) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--project) 28%, var(--rule));
+  color: var(--project);
+}
 .project-desc { color: var(--ink-soft); margin-top: 8px; max-width: 64ch; }
 .project-points { margin-top: 12px; display: grid; gap: 6px; }
 .project-points li { position: relative; padding-left: 18px; color: var(--muted); font-size: 0.96875rem; max-width: 64ch; }
