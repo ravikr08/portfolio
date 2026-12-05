@@ -5,21 +5,24 @@
   const milestones = [...document.querySelectorAll(".milestone")];
   if (!journey || !svg || !path || !milestones.length) return;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Prevent duplicate setup if the script is evaluated more than once.
+  if (journey.dataset.animationInitialized === "true") return;
+  journey.dataset.animationInitialized = "true";
+
   const length = path.getTotalLength();
   path.style.strokeDasharray = String(length);
-  path.style.strokeDashoffset = reduceMotion ? "0" : String(length);
+  path.style.strokeDashoffset = String(length);
 
-  const marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  marker.setAttribute("r", "13");
-  marker.setAttribute("class", "journey-traveller");
-  svg.appendChild(marker);
-
-  if (reduceMotion) {
-    marker.style.display = "none";
-    milestones.forEach(item => item.classList.add("is-visible"));
-    return;
+  // Reuse an existing marker rather than appending duplicates.
+  let marker = svg.querySelector(".journey-traveller");
+  if (!marker) {
+    marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    marker.setAttribute("r", "13");
+    marker.setAttribute("class", "journey-traveller");
+    svg.appendChild(marker);
   }
+  marker.style.display = "block";
+  marker.style.opacity = "0";
 
   document.documentElement.classList.add("journey-motion-ready");
 
