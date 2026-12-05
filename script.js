@@ -50,6 +50,7 @@ const PROJECTS = [
     ],
     stack: ["Python", "FastAPI", "Gemini / Vertex AI", "Google Cloud Text-to-Speech", "FFmpeg", "HTML", "CSS", "JavaScript", "Docker"],
     repo: `${GITHUB}/voxtales`,
+    live: "https://voxtales-210694376316.asia-south2.run.app/",
     chart: { level: 1, side: "right" },
   },
   {
